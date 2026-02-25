@@ -5,6 +5,13 @@ require("dotenv").config();
 const app = express();
 app.use(express.json());
 
+app.use((req, res, next) => {
+  if (req.path === "/health") return next();
+  const secret = req.headers["x-api-secret"];
+  if (secret !== process.env.API_SECRET) return res.status(401).json({ error: "Unauthorized" });
+  next();
+});
+
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
