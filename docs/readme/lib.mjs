@@ -1,20 +1,21 @@
-// Briques des visuels du README, calées sur la DA de codealuxz.fr.
+// Briques des visuels du README. DA du projet : celle de ses messages Discord
+// (gris du thème sombre, couleurs d'embed de server.js) avec l'orange de Claude Code.
 import fs from 'node:fs';
 
 const FONTS_DIR = new URL('./fonts/', import.meta.url);
 
 export const C = {
-  black: '#0b0b0c',
-  panel: '#141517',
-  ink2: '#1c1d20',
-  ink3: '#2a2b2f',
-  cream: '#f0f0ec',
-  cream2: '#e4e5df',
-  muted: '#6b6e73',
-  mutedDark: '#8a8d93',
-  accent: '#c6ff3a',
-  line: 'rgba(11,11,12,0.12)',
-  lineDark: 'rgba(240,240,236,0.14)',
+  black: '#1e1f22',
+  panel: '#2b2d31',
+  ink2: '#313338',
+  ink3: '#404249',
+  cream: '#f2f3f5',
+  cream2: '#dbdee1',
+  muted: '#b5bac1',
+  mutedDark: '#949ba4',
+  accent: '#d97757',
+  line: 'rgba(242,243,245,0.08)',
+  lineDark: 'rgba(242,243,245,0.1)',
 };
 
 // Couleurs d'embed envoyées par server.js (objet COLORS).

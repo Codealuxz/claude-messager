@@ -5,12 +5,12 @@ import { C, EMBED, EASE, svg, text, splitTitle, monoLabel, icon, measure, wrap, 
 const OUT = new URL('./', import.meta.url);
 const W = 1000;
 const TILE = 320;
-const R = 20;
+const R = 16;
 
 const THEMES = {
-  dark: { bg: C.black, fg: C.cream, muted: C.mutedDark, soft: C.ink2, line: C.lineDark },
-  light: { bg: C.cream, fg: C.black, muted: C.muted, soft: C.cream2, line: C.line },
-  accent: { bg: C.accent, fg: C.black, muted: 'rgba(11,11,12,.62)', soft: 'rgba(11,11,12,.1)', line: 'rgba(11,11,12,.16)' },
+  dark: { bg: C.black, fg: C.cream, muted: C.mutedDark, soft: C.panel, line: C.lineDark },
+  chat: { bg: C.ink2, fg: C.cream, muted: C.mutedDark, soft: C.panel, line: C.line },
+  accent: { bg: C.accent, fg: C.black, muted: 'rgba(30,31,34,.72)', soft: 'rgba(30,31,34,.12)', line: 'rgba(30,31,34,.18)' },
 };
 
 const write = (name, content) => {
@@ -29,7 +29,7 @@ function embed(x, y, w, h, color, fill, inner = '') {
 
 const mention = (label, x, y, size = 13) => {
   const w = measure(label, 's5', size) + 10;
-  return { w, svg: `<rect x="${x}" y="${y - size - 2}" width="${w.toFixed(1)}" height="${size + 8}" rx="4" fill="rgba(198,255,58,.16)"/>${text(label, { x: x + 5, y, size, cls: 's5', fill: C.accent })}` };
+  return { w, svg: `<rect x="${x}" y="${y - size - 2}" width="${w.toFixed(1)}" height="${size + 8}" rx="4" fill="rgba(217,119,87,.2)"/>${text(label, { x: x + 5, y, size, cls: 's5', fill: C.accent })}` };
 };
 
 const botAvatar = (cx, cy, r) =>
@@ -95,8 +95,8 @@ ${panel}`;
 function flow() {
   const h = 430, cy = 214, r = 58;
   const nodes = [
-    { x: 150, name: 'Claude Code', sub: 'appelle l’API avec node', fill: C.ink3, ic: 'terminal', color: C.cream },
-    { x: 500, name: 'Claude Messager', sub: 'Express et discord.js', fill: C.accent, ic: 'server', color: C.black },
+    { x: 150, name: 'Claude Code', sub: 'appelle l’API avec node', fill: C.accent, ic: 'terminal', color: C.black },
+    { x: 500, name: 'Claude Messager', sub: 'Express et discord.js', fill: C.ink3, ic: 'server', color: C.cream },
     { x: 850, name: 'Salon Discord', sub: 'le bot poste, vous répondez', fill: C.cream, ic: 'chat', color: C.black },
   ];
   const span = nodes[1].x - nodes[0].x - 2 * r - 28;
@@ -159,7 +159,7 @@ ${text('"status": "replied"', { x: 24, y: 176, size: 12, cls: 'm5', fill: t.mute
     return `<g style="${anim('rise', 0.8, 0.2)}">${botAvatar(38, 66, 15)}${at.svg}${text('tâche terminée', { x: (70 + at.w).toFixed(1), y: 74, size: 14, fill: t.fg })}</g>
 <g class="fb" style="transform-origin:50% 10%;animation:ring 3s ease-in-out 1.2s infinite">${icon('bell', { x: 268, y: 28, size: 22, color: C.accent })}</g>
 <g style="${anim('rise', 0.8, 0.45)}"><rect x="24" y="108" width="272" height="52" rx="26" fill="${t.soft}"/>${text('"ping": true', { x: 46, y: 139, size: 14, cls: 'm5', fill: t.fg })}
-<rect x="236" y="120" width="44" height="28" rx="14" fill="${C.ink3}"/><rect x="236" y="120" width="44" height="28" rx="14" fill="${C.accent}" style="animation:fade .3s ${EASE} 1s backwards"/>
+<rect x="236" y="120" width="44" height="28" rx="14" fill="${C.ink3}"/><rect x="236" y="120" width="44" height="28" rx="14" fill="${EMBED.success}" style="animation:fade .3s ${EASE} 1s backwards"/>
 <circle cx="250" cy="134" r="10" fill="${C.cream}" style="transform:translateX(16px);animation:knob .45s ${EASE} .9s backwards"/></g>`;
   },
 
@@ -171,7 +171,7 @@ ${cols.map(([n, v], i) => `<g style="${anim('rise', 0.7, 0.45 + i * 0.08)}">${te
   },
 
   secret: t => `<g style="${anim('rise', 0.8, 0.2)}"><rect x="24" y="34" width="272" height="52" rx="16" fill="${C.black}"/>${icon('lock', { x: 40, y: 48, size: 22, color: C.accent })}
-${text('x-api-secret: ••••••', { x: 72, y: 65, size: 12, cls: 'm5', fill: C.cream })}${text('200', { x: 278, y: 65, size: 13, cls: 'm5', fill: C.accent, anchor: 'end' })}</g>
+${text('x-api-secret: ••••••', { x: 72, y: 65, size: 12, cls: 'm5', fill: C.cream })}${text('200', { x: 278, y: 65, size: 13, cls: 'm5', fill: EMBED.success, anchor: 'end' })}</g>
 <g style="${anim('rise', 0.8, 0.4)}"><rect x="24" y="96" width="272" height="52" rx="16" fill="${C.black}"/>
 ${text('sans en-tête', { x: 40, y: 127, size: 12, cls: 'm5', fill: C.mutedDark })}${text('401', { x: 278, y: 127, size: 13, cls: 'm5', fill: EMBED.error, anchor: 'end' })}</g>
 ${text('GET /health reste libre', { x: 24, y: 176, size: 12, cls: 'm5', fill: t.muted, style: anim('fade', 0.6, 0.8) })}`,
@@ -179,10 +179,10 @@ ${text('GET /health reste libre', { x: 24, y: 176, size: 12, cls: 'm5', fill: t.
 
 const FEATURES = [
   { slug: 'send', title: 'Notifier', sub: 'Un embed dans le salon, sans attendre', theme: 'dark' },
-  { slug: 'ask', title: 'Poser une question', sub: 'La requête attend votre réponse', theme: 'light' },
+  { slug: 'ask', title: 'Poser une question', sub: 'La requête attend votre réponse', theme: 'chat' },
   { slug: 'colors', title: 'Quatre couleurs', sub: 'info, success, warning, error', theme: 'accent' },
   { slug: 'ping', title: 'Mention à la demande', sub: 'Une notification sur le téléphone', theme: 'dark' },
-  { slug: 'fields', title: 'Champs en plus', sub: 'Des paires nom et valeur dans l’embed', theme: 'light' },
+  { slug: 'fields', title: 'Champs en plus', sub: 'Des paires nom et valeur dans l’embed', theme: 'chat' },
   { slug: 'secret', title: 'Protégé par un secret', sub: 'En-tête x-api-secret, sinon 401', theme: 'accent' },
 ];
 

@@ -13,5 +13,5 @@
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.sc{display:none}}
 </style></defs>
-<rect width="320" height="170" rx="20" fill="#c6ff3a"/><text x="24" y="102" class="s5" font-size="66" fill="#0b0b0c" letter-spacing="-2.64" style="animation:rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.200s both">3</text><text x="26" y="138" class="s4" font-size="15" fill="rgba(11,11,12,.62)" style="animation:rise 0.8s cubic-bezier(0.22,1,0.36,1) 0.350s both">routes HTTP, et c’est tout</text>
+<rect width="320" height="170" rx="16" fill="#d97757"/><text x="24" y="102" class="s5" font-size="66" fill="#1e1f22" letter-spacing="-2.64" style="animation:rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.200s both">3</text><text x="26" y="138" class="s4" font-size="15" fill="rgba(30,31,34,.72)" style="animation:rise 0.8s cubic-bezier(0.22,1,0.36,1) 0.350s both">routes HTTP, et c’est tout</text>
 </svg>
