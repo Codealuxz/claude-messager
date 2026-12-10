@@ -21,8 +21,10 @@ const write = (name, content) => {
 const card = (w, h, fill) => `<rect width="${w}" height="${h}" rx="${R}" fill="${fill}"/>`;
 
 // Embed Discord : bande de couleur à gauche, comme dans le client.
+let clipId = 0;
 function embed(x, y, w, h, color, fill, inner = '') {
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${color}"/><rect x="${x + 4}" y="${y}" width="${w - 4}" height="${h}" rx="7" fill="${fill}"/><rect x="${x + 4}" y="${y}" width="8" height="${h}" fill="${fill}"/>${inner}`;
+  const id = `e${++clipId}`;
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/><rect x="${x}" y="${y}" width="4" height="${h}" fill="${color}"/></g>${inner}`;
 }
 
 const mention = (label, x, y, size = 13) => {

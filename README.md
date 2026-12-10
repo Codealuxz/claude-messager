@@ -185,7 +185,13 @@ Modèle dans `.env.example`.
 - **Derrière un reverse proxy**, le délai de lecture doit dépasser le `timeout` de `/ask` : Nginx coupe par défaut au bout de 60 secondes (`proxy_read_timeout`).
 - **Un jeton invalide arrête le processus** au démarrage : la connexion à Discord n'est pas rattrapée. En Docker, prévoir une politique de redémarrage.
 
-## Structure
+## Comment c'est construit
+
+<p align="center">
+  <img src="docs/readme/stack.svg" alt="Stack : Node.js 24, Express 4, discord.js 14, dotenv, bot et embeds Discord, Docker" width="100%">
+</p>
+
+Un seul fichier serveur, sans base de données : l'état se limite au client Discord connecté et aux questions en attente.
 
 | Fichier | Rôle |
 |---|---|
